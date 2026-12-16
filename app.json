@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "multisig-wallet",
+    "name": "多签钱包",
     "slug": "multisig-wallet",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lgslay.multisigwallet",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "用面容 ID 保护你的钱包密钥"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,10 +20,27 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.lgslay.multisigwallet"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "用面容 ID 保护你的钱包密钥"
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "用面容 ID 保护你的钱包密钥"
+        }
+      ],
+      "expo-router"
+    ],
+    "scheme": "msw"
   }
 }
