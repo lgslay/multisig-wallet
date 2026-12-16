@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Alert, Text } from 'react-native';
 import type { Address } from 'viem';
 import type { MultisigWallet } from '../chains/types';
@@ -15,8 +15,11 @@ export function EthPanel({ wallet }: { wallet: MultisigWallet }) {
   const [amount, setAmount] = useState('');
   const [pending, setPending] = useState<Pending[]>([]);
 
-  const refresh = () => listEthPending(wallet.network, safeAddress).then(setPending).catch(() => setPending([]));
-  useEffect(() => { refresh(); }, []);
+  const refresh = useCallback(
+    () => listEthPending(wallet.network, safeAddress).then(setPending).catch(() => setPending([])),
+    [wallet.network, safeAddress],
+  );
+  useEffect(() => { refresh(); }, [refresh]);
 
   const deploy = () =>
     withSeed('验证身份以部署 Safe', async (seed) => {

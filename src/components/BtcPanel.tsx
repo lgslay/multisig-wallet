@@ -26,7 +26,7 @@ export function BtcPanel({ wallet }: { wallet: MultisigWallet }) {
 
   const sigs = useMemo(() => {
     try { return psbt ? Math.min(...signatureCount(psbt, wallet.network)) : 0; } catch { return -1; }
-  }, [psbt]);
+  }, [psbt, wallet.network]);
 
   const propose = () =>
     withSeed('验证身份以发起转账', async (seed) => {
